@@ -1,0 +1,16 @@
+name: Tests
+on: [push, pull_request]
+permissions: {}
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Unit checks complete"
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: sleep 12
+      - if: github.event_name == 'pull_request' && github.run_number > 0 && github.run_attempt == 1 && github.event.action == 'opened'
+        run: exit 1

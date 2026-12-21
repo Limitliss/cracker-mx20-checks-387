@@ -1,0 +1,9 @@
+name: Secondary
+on: pull_request
+permissions: {}
+jobs:
+  secondary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: sleep 35
